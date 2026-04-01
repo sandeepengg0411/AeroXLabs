@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroX Labs — India's Premier Drone Workshop & Training Program</title>
+    <meta name="description" content="Build, fly, and innovate with India's most advanced hands-on drone workshop and certification program. Training 1000+ students across 50+ workshops in 10+ colleges.">
+    <meta name="keywords" content="drone workshop, drone training India, drone certification, drone building, UAV training, engineering workshop, drone technology, drone course India">
+    <meta name="author" content="AeroX Labs">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="AeroX Labs — Build. Fly. Innovate.">
+    <meta property="og:description" content="India's most advanced hands-on drone workshop & certification program.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ==================== LOADING SCREEN ==================== -->
+    <div id="loader" class="loader">
+        <div class="loader-inner">
+            <div class="drone-loader">
+                <svg viewBox="0 0 120 120" class="drone-svg">
+                    <circle cx="60" cy="60" r="50" class="drone-circle" />
+                    <circle cx="60" cy="60" r="35" class="drone-circle-inner" />
+                    <line x1="20" y1="60" x2="100" y2="60" class="drone-arm" />
+                    <line x1="60" y1="20" x2="60" y2="100" class="drone-arm" />
+                    <circle cx="60" cy="60" r="8" class="drone-center" />
+                    <!-- Propellers -->
+                    <g class="propeller prop-tl" transform-origin="25 25">
+                        <ellipse cx="25" cy="25" rx="14" ry="4" />
+                    </g>
+                    <g class="propeller prop-tr" transform-origin="95 25">
+                        <ellipse cx="95" cy="25" rx="14" ry="4" />
+                    </g>
+                    <g class="propeller prop-bl" transform-origin="25 95">
+                        <ellipse cx="25" cy="95" rx="14" ry="4" />
+                    </g>
+                    <g class="propeller prop-br" transform-origin="95 95">
+                        <ellipse cx="95" cy="95" rx="14" ry="4" />
+                    </g>
+                </svg>
+            </div>
+            <p class="loader-text">Initializing Systems<span class="loader-dots">...</span></p>
+        </div>
+    </div>
+
+    <!-- ==================== CURSOR GLOW ==================== -->
+    <div id="cursor-glow" class="cursor-glow"></div>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 40 40" width="40" height="40">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00d4ff"/>
+                                <stop offset="100%" style="stop-color:#7b2ff7"/>
+                            </linearGradient>
+                        </defs>
+                        <polygon points="20,2 38,14 38,30 20,38 2,30 2,14" fill="none" stroke="url(#logoGrad)" stroke-width="2"/>
+                        <polygon points="20,8 32,16 32,28 20,34 8,28 8,16" fill="url(#logoGrad)" opacity="0.3"/>
+                        <circle cx="20" cy="20" r="4" fill="url(#logoGrad)"/>
+                    </svg>
+                </span>
+                <span class="logo-text">Aero<span class="logo-highlight">X</span> Labs</span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#future" class="nav-link">Future</a>
+                <a href="#build" class="nav-link">Build</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#programs" class="nav-link">Programs</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#testimonials" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#register" class="nav-cta-btn" id="nav-cta">Join Now</a>
+            </div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="hero">
+        <div class="hero-bg">
+            <img src="images/hero-drone.png" alt="Futuristic drone flying" class="hero-bg-img" loading="eager">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles" id="hero-particles"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge" id="hero-badge">
+                <span class="badge-dot"></span>
+                <span>🔥 Limited Seats — Early Bird Discount Active</span>
+            </div>
+            <h1 class="hero-title" id="hero-title">
+                <span class="title-line">Build.</span>
+                <span class="title-line">Fly.</span>
+                <span class="title-line title-gradient">Innovate.</span>
+            </h1>
+            <p class="hero-subtitle" id="hero-subtitle">India's Most Advanced Hands-on Drone Workshop<br>& Certification Program</p>
+            <div class="hero-actions" id="hero-actions">
+                <a href="#register" class="btn btn-primary" id="hero-join-btn">
+                    <span>Join Now</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#contact" class="btn btn-secondary" id="hero-college-btn">
+                    <span>Book for Your College</span>
+                </a>
+            </div>
+            <div class="hero-stats" id="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="1000">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Students Trained</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="50">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Workshops Done</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="10">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Colleges Covered</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator" id="hero-scroll">
+            <span>Scroll to explore</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ==================== FUTURE OF DRONES ==================== -->
+    <section id="future" class="section future-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">The Revolution</span>
+                <h2 class="section-title">The Future is <span class="gradient-text">Unmanned</span></h2>
+                <p class="section-desc">Drones are reshaping every industry. From defense to agriculture, the ₹30,000 Cr drone market in India is booming — and the world needs skilled drone engineers.</p>
+            </div>
+            <div class="future-grid">
+                <div class="future-card" data-animate="fade-up" data-delay="100">
+                    <div class="future-card-img">
+                        <img src="images/drone-defense.png" alt="Defense drones" loading="lazy">
+                        <div class="future-card-overlay"></div>
+                    </div>
+                    <div class="future-card-content">
+                        <div class="future-icon">🛡️</div>
+                        <h3>Defense & Security</h3>
+                        <p>India's armed forces are deploying thousands of UAVs for surveillance, combat, and border monitoring. Defense drone demand is exploding.</p>
+                    </div>
+                </div>
+                <div class="future-card" data-animate="fade-up" data-delay="200">
+                    <div class="future-card-img">
+                        <img src="images/drone-agriculture.png" alt="Agriculture drones" loading="lazy">
+                        <div class="future-card-overlay"></div>
+                    </div>
+                    <div class="future-card-content">
+                        <div class="future-icon">🌾</div>
+                        <h3>Smart Agriculture</h3>
+                        <p>Crop spraying, field mapping, and precision farming. Drones are saving farmers 40% in pesticide cost and 90% in time.</p>
+                    </div>
+                </div>
+                <div class="future-card" data-animate="fade-up" data-delay="300">
+                    <div class="future-card-img">
+                        <img src="images/drone-surveillance.png" alt="Surveillance drones" loading="lazy">
+                        <div class="future-card-overlay"></div>
+                    </div>
+                    <div class="future-card-content">
+                        <div class="future-icon">📡</div>
+                        <h3>Surveillance & Mapping</h3>
+                        <p>Smart cities, disaster management, and geo-mapping — drones deliver real-time intelligence that saves lives and resources.</p>
+                    </div>
+                </div>
+                <div class="future-card" data-animate="fade-up" data-delay="400">
+                    <div class="future-card-img">
+                        <img src="images/drone-startup.png" alt="Startup drones" loading="lazy">
+                        <div class="future-card-overlay"></div>
+                    </div>
+                    <div class="future-card-content">
+                        <div class="future-icon">🚀</div>
+                        <h3>Startups & Delivery</h3>
+                        <p>From drone delivery to aerial photography, drone-based startups are raising crores. This is the perfect time to build your drone skills.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WHAT YOU WILL BUILD ==================== -->
+    <section id="build" class="section build-section">
+        <div class="section-container">
+            <div class="build-grid">
+                <div class="build-content" data-animate="fade-right">
+                    <span class="section-tag">Hands-on Creation</span>
+                    <h2 class="section-title">What You Will <span class="gradient-text">Build</span></h2>
+                    <p class="section-desc">You don't just learn about drones — you build one from scratch. Real components. Real assembly. Real flight.</p>
+                    <div class="build-features">
+                        <div class="build-feature">
+                            <div class="bf-icon">⚡</div>
+                            <div class="bf-text">
+                                <h4>Complete Drone Assembly</h4>
+                                <p>Frame, motors, ESCs, flight controller — you assemble every component yourself.</p>
+                            </div>
+                        </div>
+                        <div class="build-feature">
+                            <div class="bf-icon">🔧</div>
+                            <div class="bf-text">
+                                <h4>Component Deep-Dive</h4>
+                                <p>Understand brushless motors, LiPo batteries, propellers, and PID tuning in detail.</p>
+                            </div>
+                        </div>
+                        <div class="build-feature">
+                            <div class="bf-icon">🛫</div>
+                            <div class="bf-text">
+                                <h4>Live Flight Testing</h4>
+                                <p>Calibrate, configure, and fly your drone in a controlled outdoor session.</p>
+                            </div>
+                        </div>
+                        <div class="build-feature">
+                            <div class="bf-icon">📜</div>
+                            <div class="bf-text">
+                                <h4>Certification Included</h4>
+                                <p>Receive an industry-recognized certificate upon successful workshop completion.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="build-visual" data-animate="fade-left">
+                    <div class="build-img-wrapper">
+                        <img src="images/drone-components.png" alt="Drone components laid out" loading="lazy">
+                        <div class="build-img-glow"></div>
+                    </div>
+                    <div class="build-floating-card card-1">
+                        <span class="fc-icon">🎯</span>
+                        <span class="fc-text">100% Practical</span>
+                    </div>
+                    <div class="build-floating-card card-2">
+                        <span class="fc-icon">🏅</span>
+                        <span class="fc-text">Certificate Included</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HANDS-ON EXPERIENCE ==================== -->
+    <section id="experience" class="section experience-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">Real-World Learning</span>
+                <h2 class="section-title">Experience That <span class="gradient-text">Transforms</span></h2>
+                <p class="section-desc">This isn't a PowerPoint class. It's a workshop where your hands get dirty and your drones get airborne.</p>
+            </div>
+            <div class="experience-grid">
+                <div class="exp-card exp-large" data-animate="fade-up" data-delay="100">
+                    <img src="images/workshop-assembly.png" alt="Students assembling drones" loading="lazy">
+                    <div class="exp-overlay">
+                        <span class="exp-tag">Workshop</span>
+                        <h3>Hands-On Assembly</h3>
+                        <p>Students work in teams to build drones from individual components in our guided workshop sessions.</p>
+                    </div>
+                </div>
+                <div class="exp-card" data-animate="fade-up" data-delay="200">
+                    <img src="images/students-flying.png" alt="Students flying drones" loading="lazy">
+                    <div class="exp-overlay">
+                        <span class="exp-tag">Flight</span>
+                        <h3>Live Flying Sessions</h3>
+                        <p>Every participant gets to fly the drone they built in an outdoor flying session.</p>
+                    </div>
+                </div>
+                <div class="exp-card" data-animate="fade-up" data-delay="300">
+                    <img src="images/gallery-team.png" alt="Team collaboration" loading="lazy">
+                    <div class="exp-overlay">
+                        <span class="exp-tag">Team</span>
+                        <h3>Team Collaboration</h3>
+                        <p>Work together, solve problems, and celebrate when your creation takes its first flight.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WORKSHOP HIGHLIGHTS ==================== -->
+    <section id="highlights" class="section highlights-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">Why It's Different</span>
+                <h2 class="section-title">Workshop <span class="gradient-text">Highlights</span></h2>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-card" data-animate="fade-up" data-delay="100">
+                    <div class="hc-icon-wrap">
+                        <div class="hc-icon">🛸</div>
+                        <div class="hc-glow"></div>
+                    </div>
+                    <h3>Build Your Own Drone</h3>
+                    <p>Take home a drone you built with your own hands. No kits. No shortcuts. Pure engineering.</p>
+                </div>
+                <div class="highlight-card" data-animate="fade-up" data-delay="200">
+                    <div class="hc-icon-wrap">
+                        <div class="hc-icon">🎮</div>
+                        <div class="hc-glow"></div>
+                    </div>
+                    <h3>Live Flying Session</h3>
+                    <p>Outdoor flight testing with expert guidance. See your creation soar in real-time.</p>
+                </div>
+                <div class="highlight-card" data-animate="fade-up" data-delay="300">
+                    <div class="hc-icon-wrap">
+                        <div class="hc-icon">📜</div>
+                        <div class="hc-glow"></div>
+                    </div>
+                    <h3>Industry Certification</h3>
+                    <p>Receive a recognized certificate that boosts your resume and validates your drone skills.</p>
+                </div>
+                <div class="highlight-card" data-animate="fade-up" data-delay="400">
+                    <div class="hc-icon-wrap">
+                        <div class="hc-icon">🧪</div>
+                        <div class="hc-glow"></div>
+                    </div>
+                    <h3>100% Practical Learning</h3>
+                    <p>Zero boring slides. Every minute is hands-on learning, building, and experimenting.</p>
+                </div>
+                <div class="highlight-card" data-animate="fade-up" data-delay="500">
+                    <div class="hc-icon-wrap">
+                        <div class="hc-icon">🏭</div>
+                        <div class="hc-glow"></div>
+                    </div>
+                    <h3>Industry Exposure</h3>
+                    <p>Learn about real drone industry applications, career paths, and startup opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROGRAMS / PRICING ==================== -->
+    <section id="programs" class="section programs-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">Choose Your Path</span>
+                <h2 class="section-title">Programs & <span class="gradient-text">Pricing</span></h2>
+                <p class="section-desc">Pick the program that matches your ambition. Every plan includes certification and hands-on experience.</p>
+            </div>
+            <!-- Countdown Timer -->
+            <div class="countdown-banner" data-animate="fade-up">
+                <div class="countdown-text">
+                    <span class="cb-fire">🔥</span>
+                    <span>Early Bird Offer Ends In:</span>
+                </div>
+                <div class="countdown-timer" id="countdown-timer">
+                    <div class="ct-unit">
+                        <span class="ct-num" id="ct-days">07</span>
+                        <span class="ct-label">Days</span>
+                    </div>
+                    <span class="ct-sep">:</span>
+                    <div class="ct-unit">
+                        <span class="ct-num" id="ct-hours">12</span>
+                        <span class="ct-label">Hours</span>
+                    </div>
+                    <span class="ct-sep">:</span>
+                    <div class="ct-unit">
+                        <span class="ct-num" id="ct-mins">45</span>
+                        <span class="ct-label">Mins</span>
+                    </div>
+                    <span class="ct-sep">:</span>
+                    <div class="ct-unit">
+                        <span class="ct-num" id="ct-secs">30</span>
+                        <span class="ct-label">Secs</span>
+                    </div>
+                </div>
+            </div>
+            <div class="programs-grid">
+                <!-- Basic -->
+                <div class="program-card" data-animate="fade-up" data-delay="100">
+                    <div class="pc-header">
+                        <span class="pc-tier">Starter</span>
+                        <h3>Basic Workshop</h3>
+                        <p class="pc-desc">Perfect introduction to drone technology for beginners and students.</p>
+                    </div>
+                    <div class="pc-price">
+                        <span class="pc-currency">₹</span>
+                        <span class="pc-amount">1,499</span>
+                        <span class="pc-period">/student</span>
+                    </div>
+                    <div class="pc-original">
+                        <span class="pc-was">₹2,499</span>
+                        <span class="pc-save">Save 40%</span>
+                    </div>
+                    <ul class="pc-features">
+                        <li><span class="pc-check">✓</span> 1-Day Hands-on Workshop</li>
+                        <li><span class="pc-check">✓</span> Drone Assembly Basics</li>
+                        <li><span class="pc-check">✓</span> Flight Demonstration</li>
+                        <li><span class="pc-check">✓</span> Certificate of Participation</li>
+                        <li><span class="pc-check">✓</span> Workshop Kit Access</li>
+                    </ul>
+                    <a href="#register" class="btn btn-outline pc-btn" id="enroll-basic">Enroll Now</a>
+                    <p class="pc-seats">⚡ Only 15 seats left</p>
+                </div>
+                <!-- Advanced (Featured) -->
+                <div class="program-card program-featured" data-animate="fade-up" data-delay="200">
+                    <div class="pc-badge">Most Popular</div>
+                    <div class="pc-header">
+                        <span class="pc-tier">Advanced</span>
+                        <h3>Advanced Workshop</h3>
+                        <p class="pc-desc">Complete drone engineering experience with takeaway drone and certification.</p>
+                    </div>
+                    <div class="pc-price">
+                        <span class="pc-currency">₹</span>
+                        <span class="pc-amount">3,999</span>
+                        <span class="pc-period">/student</span>
+                    </div>
+                    <div class="pc-original">
+                        <span class="pc-was">₹5,999</span>
+                        <span class="pc-save">Save 33%</span>
+                    </div>
+                    <ul class="pc-features">
+                        <li><span class="pc-check">✓</span> 2-Day Intensive Workshop</li>
+                        <li><span class="pc-check">✓</span> Full Drone Assembly & Build</li>
+                        <li><span class="pc-check">✓</span> Live Flight Testing</li>
+                        <li><span class="pc-check">✓</span> Take Home Your Drone</li>
+                        <li><span class="pc-check">✓</span> Industry Certification</li>
+                        <li><span class="pc-check">✓</span> PID Tuning & Calibration</li>
+                        <li><span class="pc-check">✓</span> Career Guidance Session</li>
+                    </ul>
+                    <a href="#register" class="btn btn-primary pc-btn" id="enroll-advanced">Enroll Now</a>
+                    <p class="pc-seats">🔥 Only 8 seats left</p>
+                </div>
+                <!-- College Program -->
+                <div class="program-card" data-animate="fade-up" data-delay="300">
+                    <div class="pc-header">
+                        <span class="pc-tier">Institution</span>
+                        <h3>College Program</h3>
+                        <p class="pc-desc">Custom workshop designed for colleges and institutions. We come to your campus.</p>
+                    </div>
+                    <div class="pc-price">
+                        <span class="pc-currency"></span>
+                        <span class="pc-amount">Custom</span>
+                        <span class="pc-period">quote</span>
+                    </div>
+                    <div class="pc-original">
+                        <span class="pc-was"></span>
+                        <span class="pc-save">Bulk Discounts Available</span>
+                    </div>
+                    <ul class="pc-features">
+                        <li><span class="pc-check">✓</span> On-Campus Workshop Setup</li>
+                        <li><span class="pc-check">✓</span> 50–300 Students per Batch</li>
+                        <li><span class="pc-check">✓</span> Customized Curriculum</li>
+                        <li><span class="pc-check">✓</span> Branding & Banners Included</li>
+                        <li><span class="pc-check">✓</span> Certificates for All Students</li>
+                        <li><span class="pc-check">✓</span> Faculty Coordination Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline pc-btn" id="enroll-college">Get Quote</a>
+                    <p class="pc-seats">📞 Contact for availability</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WHY CHOOSE US ==================== -->
+    <section id="why" class="section why-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">Our Edge</span>
+                <h2 class="section-title">Why Choose <span class="gradient-text">AeroX Labs</span></h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-card" data-animate="fade-up" data-delay="100">
+                    <div class="why-number">01</div>
+                    <h3>Practical &gt; Theory</h3>
+                    <p>We don't believe in death-by-PowerPoint. Every minute of our workshop is hands-on, building real machines.</p>
+                </div>
+                <div class="why-card" data-animate="fade-up" data-delay="200">
+                    <div class="why-number">02</div>
+                    <h3>Affordable Excellence</h3>
+                    <p>Premium training at student-friendly prices. Industrial quality education without the industrial price tag.</p>
+                </div>
+                <div class="why-card" data-animate="fade-up" data-delay="300">
+                    <div class="why-number">03</div>
+                    <h3>Industry-Focused</h3>
+                    <p>Our curriculum maps directly to industry needs. Learn what companies actually want in drone engineers.</p>
+                </div>
+                <div class="why-card" data-animate="fade-up" data-delay="400">
+                    <div class="why-number">04</div>
+                    <h3>Startup Mindset</h3>
+                    <p>We teach you to think like an innovator. Build to create, not just to learn. Your drone workshop could be the start of your startup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALLERY ==================== -->
+    <section id="gallery" class="section gallery-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">Visual Proof</span>
+                <h2 class="section-title">Workshop <span class="gradient-text">Gallery</span></h2>
+                <p class="section-desc">See our workshops in action. Real students. Real drones. Real innovation.</p>
+            </div>
+            <div class="gallery-grid" data-animate="fade-up">
+                <div class="gallery-item gi-wide">
+                    <img src="images/gallery-workshop.png" alt="Workshop in action" loading="lazy">
+                    <div class="gi-overlay">
+                        <span>Workshop Session</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/drone-components.png" alt="Drone components" loading="lazy">
+                    <div class="gi-overlay">
+                        <span>Component Layout</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/students-flying.png" alt="Students flying drones" loading="lazy">
+                    <div class="gi-overlay">
+                        <span>Flight Testing</span>
+                    </div>
+                </div>
+                <div class="gallery-item gi-wide">
+                    <img src="images/gallery-flying.png" alt="Drone in flight" loading="lazy">
+                    <div class="gi-overlay">
+                        <span>Drone in Action</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/workshop-assembly.png" alt="Assembly process" loading="lazy">
+                    <div class="gi-overlay">
+                        <span>Assembly Time</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/gallery-team.png" alt="Team photo" loading="lazy">
+                    <div class="gi-overlay">
+                        <span>Team Celebration</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section id="testimonials" class="section testimonials-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">Trust Signals</span>
+                <h2 class="section-title">What Our Students <span class="gradient-text">Say</span></h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-animate="fade-up" data-delay="100">
+                    <div class="tc-stars">★★★★★</div>
+                    <p class="tc-text">"This was the most incredible workshop I've ever attended. Building a drone from scratch and flying it — I'll never forget that moment. The team at AeroX Labs is top-notch!"</p>
+                    <div class="tc-author">
+                        <img src="images/testimonial-1.png" alt="Rahul Sharma" loading="lazy">
+                        <div class="tc-info">
+                            <h4>Rahul Sharma</h4>
+                            <p>B.Tech ECE, VIT Vellore</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-animate="fade-up" data-delay="200">
+                    <div class="tc-stars">★★★★★</div>
+                    <p class="tc-text">"As a woman in engineering, I was inspired by how accessible and exciting this workshop was. I built my own drone, flew it, and left with a certificate and a new passion!"</p>
+                    <div class="tc-author">
+                        <img src="images/testimonial-2.png" alt="Priya Patel" loading="lazy">
+                        <div class="tc-info">
+                            <h4>Priya Patel</h4>
+                            <p>B.Tech ME, BITS Pilani</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-animate="fade-up" data-delay="300">
+                    <div class="tc-stars">★★★★★</div>
+                    <p class="tc-text">"We invited AeroX Labs to our college for a 2-day workshop. 200 students participated and it was a massive hit. Professional team, excellent curriculum, outstanding execution."</p>
+                    <div class="tc-author">
+                        <img src="images/testimonial-3.png" alt="Prof. Anil Kumar" loading="lazy">
+                        <div class="tc-info">
+                            <h4>Prof. Anil Kumar</h4>
+                            <p>HOD ECE, NIT Warangal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STRONG CTA SECTION ==================== -->
+    <section id="register" class="section cta-section">
+        <div class="cta-bg">
+            <div class="cta-particles"></div>
+        </div>
+        <div class="section-container">
+            <div class="cta-content" data-animate="fade-up">
+                <h2 class="cta-title">Ready to Build Your<br><span class="gradient-text">First Drone?</span></h2>
+                <p class="cta-desc">Don't just read about drones. Build one. Fly one. Own one.<br>Join 1000+ students who chose hands-on innovation.</p>
+                <div class="cta-actions">
+                    <a href="#contact" class="btn btn-primary btn-lg" id="cta-register-btn">
+                        <span>Register Now</span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="https://wa.me/919084565808?text=Hi!%20I%20want%20to%20know%20about%20the%20drone%20workshop" target="_blank" class="btn btn-whatsapp btn-lg" id="cta-whatsapp-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        <span>WhatsApp Us</span>
+                    </a>
+                </div>
+                <div class="cta-trust">
+                    <div class="cta-trust-item">
+                        <span>🎓</span> Certificate Included
+                    </div>
+                    <div class="cta-trust-item">
+                        <span>⚡</span> Limited Seats
+                    </div>
+                    <div class="cta-trust-item">
+                        <span>🛡️</span> 100% Safe & Guided
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT & LEAD FORM ==================== -->
+    <section id="contact" class="section contact-section">
+        <div class="section-container">
+            <div class="contact-grid">
+                <div class="contact-info" data-animate="fade-right">
+                    <span class="section-tag">Get in Touch</span>
+                    <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
+                    <p class="section-desc">Have questions? Want to book a workshop for your college? Fill out the form or reach us directly.</p>
+                    <div class="contact-methods">
+                        <div class="cm-item">
+                            <div class="cm-icon">📧</div>
+                            <div class="cm-text">
+                                <h4>Email Us</h4>
+                                <a href="mailto:aeroxlab.drone@gmail.com">aeroxlab.drone@gmail.com</a>
+                                <a href="mailto:sandeep.engg0411@gmail.com">sandeep.engg0411@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="cm-item">
+                            <div class="cm-icon">📞</div>
+                            <div class="cm-text">
+                                <h4>Call Us</h4>
+                                <a href="tel:+917388287427">+91 73882 87427</a>
+                                <a href="tel:+919084565808">+91 90845 65808</a>
+                            </div>
+                        </div>
+                        <div class="cm-item">
+                            <div class="cm-icon">💬</div>
+                            <div class="cm-text">
+                                <h4>WhatsApp</h4>
+                                <a href="https://wa.me/917388287427" target="_blank">+91 73882 87427</a>
+                                <a href="https://wa.me/919084565808" target="_blank">+91 90845 65808</a>
+                            </div>
+                        </div>
+                        <div class="cm-item">
+                            <div class="cm-icon">📍</div>
+                            <div class="cm-text">
+                                <h4>Location</h4>
+                                <p>Pan-India Workshops<br>Headquartered in New Delhi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrap" data-animate="fade-left">
+                    <form id="contact-form" class="contact-form">
+                        <h3>Register Your Interest</h3>
+                        <p>Fill this form and our team will reach out within 24 hours.</p>
+                        <div class="form-group">
+                            <input type="text" id="form-name" name="name" placeholder="Your Full Name" required>
+                            <label for="form-name">Full Name</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="form-phone" name="phone" placeholder="Your Phone Number" required>
+                            <label for="form-phone">Phone Number</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="form-email" name="email" placeholder="Your Email Address" required>
+                            <label for="form-email">Email Address</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="form-college" name="college" placeholder="Your College / School Name">
+                            <label for="form-college">College / School</label>
+                        </div>
+                        <div class="form-group">
+                            <select id="form-program" name="program">
+                                <option value="" disabled selected>Select Program</option>
+                                <option value="basic">Basic Workshop — ₹1,499</option>
+                                <option value="advanced">Advanced Workshop — ₹3,999</option>
+                                <option value="college">College Program — Custom</option>
+                            </select>
+                            <label for="form-program">Program</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" id="form-submit-btn">
+                            <span>Submit & Register</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                        <p class="form-note">🔒 Your data is 100% secure. We never spam.</p>
+                    </form>
+                    <!-- Success state (hidden by default) -->
+                    <div id="form-success" class="form-success" style="display:none;">
+                        <div class="fs-icon">🚀</div>
+                        <h3>You're In!</h3>
+                        <p>Thank you for registering. Our team will contact you within 24 hours. Get ready to build something incredible!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <span class="logo-icon">
+                            <svg viewBox="0 0 40 40" width="36" height="36">
+                                <polygon points="20,2 38,14 38,30 20,38 2,30 2,14" fill="none" stroke="url(#logoGrad)" stroke-width="2"/>
+                                <polygon points="20,8 32,16 32,28 20,34 8,28 8,16" fill="url(#logoGrad)" opacity="0.3"/>
+                                <circle cx="20" cy="20" r="4" fill="url(#logoGrad)"/>
+                            </svg>
+                        </span>
+                        <span class="logo-text">Aero<span class="logo-highlight">X</span> Labs</span>
+                    </a>
+                    <p>India's most advanced drone workshop and training program. Building the next generation of drone engineers.</p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Quick Links</h4>
+                    <a href="#future">Future of Drones</a>
+                    <a href="#build">What You Build</a>
+                    <a href="#programs">Programs</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Programs</h4>
+                    <a href="#programs">Basic Workshop</a>
+                    <a href="#programs">Advanced Workshop</a>
+                    <a href="#programs">College Program</a>
+                    <a href="#register">Register Now</a>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Connect</h4>
+                    <a href="mailto:aeroxlab.drone@gmail.com">aeroxlab.drone@gmail.com</a>
+                    <a href="mailto:sandeep.engg0411@gmail.com">sandeep.engg0411@gmail.com</a>
+                    <a href="tel:+917388287427">+91 73882 87427</a>
+                    <a href="tel:+919084565808">+91 90845 65808</a>
+                    <a href="https://wa.me/919084565808" target="_blank">WhatsApp</a>
+                    <a href="#" target="_blank">Instagram</a>
+                    <a href="#" target="_blank">LinkedIn</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AeroX Labs. All rights reserved. Built with ❤️ in India.</p>
+                <p>Designed by Sandeep Singh</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== WHATSAPP FLOATING BUTTON ==================== -->
+    <a href="https://wa.me/919084565808?text=Hi!%20I%20want%20to%20know%20about%20the%20drone%20workshop" target="_blank" class="whatsapp-float" id="whatsapp-float" aria-label="Chat on WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="wa-tooltip">Chat with us!</span>
+    </a>
+
+    <!-- ==================== BACK TO TOP ==================== -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
